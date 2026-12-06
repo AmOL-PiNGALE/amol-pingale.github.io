@@ -1,4 +1,4 @@
-// Phase 1: Design system theme switcher (Light V3 default + Dark mode)
+// Phase 2: Theme toggle, sticky header scroll state, and mobile navigation
 
 "use strict";
 
@@ -7,17 +7,20 @@
   const root = document.documentElement;
 
   function applyTheme(theme) {
-    if (theme === "dark") {
+    const isDark = theme === "dark";
+    if (isDark) {
       root.setAttribute("data-theme", "dark");
     } else {
       root.removeAttribute("data-theme");
     }
 
-    const toggleBtn = document.getElementById("theme-toggle");
-    if (toggleBtn) {
-      const isDark = theme === "dark";
-      toggleBtn.textContent = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
-      toggleBtn.setAttribute("aria-pressed", String(isDark));
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
     }
   }
 
@@ -25,12 +28,47 @@
     const savedTheme = localStorage.getItem(THEME_KEY) || "light";
     applyTheme(savedTheme);
 
-    const toggleBtn = document.getElementById("theme-toggle");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
         const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         localStorage.setItem(THEME_KEY, nextTheme);
         applyTheme(nextTheme);
+      });
+    }
+
+    const header = document.getElementById("site-header");
+    if (header) {
+      const updateScrollState = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      updateScrollState();
+      window.addEventListener("scroll", updateScrollState, { passive: true });
+    }
+
+    const navToggle = document.getElementById("nav-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    if (navToggle && primaryNav) {
+      const closeNav = () => {
+        primaryNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      };
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      primaryNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeNav);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+          closeNav();
+          navToggle.focus();
+        }
       });
     }
   });
