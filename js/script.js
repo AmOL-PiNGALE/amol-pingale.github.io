@@ -1,10 +1,26 @@
-// Phase 2: Theme toggle, sticky header scroll state, and mobile navigation
+// Boot splash lifecycle, theme toggle, sticky header, active nav tracking, and mobile navigation
 
 "use strict";
 
 (function () {
   const THEME_KEY = "portfolio-theme";
   const root = document.documentElement;
+
+  function readSavedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) || "light";
+    } catch (_) {
+      return "light";
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }
 
   function applyTheme(theme) {
     const isDark = theme === "dark";
@@ -24,15 +40,56 @@
     }
   }
 
+  function initBootLoader() {
+    const boot = document.getElementById("boot-loader");
+    const reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let completed = false;
+
+    const finishBoot = () => {
+      if (completed) return;
+      completed = true;
+      root.classList.add("is-ready");
+
+      if (boot) {
+        boot.classList.add("is-done");
+        setTimeout(() => {
+          boot.remove();
+        }, 500);
+      }
+    };
+
+    if (reducedMotion || !boot) {
+      finishBoot();
+      return;
+    }
+
+    if (document.readyState === "complete") {
+      setTimeout(finishBoot, 1600);
+    } else {
+      window.addEventListener(
+        "load",
+        () => {
+          setTimeout(finishBoot, 1600);
+        },
+        { once: true }
+      );
+    }
+
+    // Hard fallback so the boot overlay can never block the page
+    setTimeout(finishBoot, 3200);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-    applyTheme(savedTheme);
+    applyTheme(readSavedTheme());
+    initBootLoader();
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
         const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem(THEME_KEY, nextTheme);
+        saveTheme(nextTheme);
         applyTheme(nextTheme);
       });
     }
@@ -64,12 +121,60 @@
         link.addEventListener("click", closeNav);
       });
 
+      document.addEventListener("click", (event) => {
+        if (
+          primaryNav.classList.contains("is-open") &&
+          !primaryNav.contains(event.target) &&
+          !navToggle.contains(event.target)
+        ) {
+          closeNav();
+        }
+      });
+
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
           closeNav();
           navToggle.focus();
         }
       });
+    }
+
+    // Highlight active section in primary navigation
+    const navLinks = Array.from(document.querySelectorAll(".site-nav__link"));
+    const sectionMap = new Map();
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          sectionMap.set(target, link);
+        }
+      }
+    });
+
+    if ("IntersectionObserver" in window && sectionMap.size > 0) {
+      const setActiveLink = (activeLink) => {
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link === activeLink);
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveLink(sectionMap.get(entry.target));
+            }
+          });
+        },
+        {
+          rootMargin: "-25% 0px -60% 0px",
+          threshold: 0,
+        }
+      );
+
+      sectionMap.forEach((_, section) => observer.observe(section));
     }
   });
 })();

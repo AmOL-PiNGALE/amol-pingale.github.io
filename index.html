@@ -8,10 +8,33 @@
     content="Amol Pingale — Lead Android Engineer with 9+ years of experience building scalable Android applications, connected-device platforms, and reusable BLE frameworks."
   >
   <title>Amol Pingale — Lead Android Engineer</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+      document.documentElement.classList.add("js-boot");
+    })();
+  </script>
+  <noscript><style>.boot-loader { display: none; }</style></noscript>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <!-- Boot Loader (Logcat cold start) -->
+  <div class="boot-loader" id="boot-loader" aria-hidden="true">
+    <div class="boot-loader__brand">AP<span>.</span></div>
+    <div class="boot-loader__log">
+      <p style="--i: 0"><span class="boot-loader__tag">I/Portfolio:</span>cold start&hellip;</p>
+      <p style="--i: 1"><span class="boot-loader__tag boot-loader__tag--debug">D/Gradle:</span>assembling :experience [9+ yrs]</p>
+      <p style="--i: 2"><span class="boot-loader__tag">I/ART:</span>loading modules [android, kotlin, ble, iot]</p>
+      <p style="--i: 3"><span class="boot-loader__tag boot-loader__tag--ok">I/Portfolio:</span>launch complete &#10003;</p>
+    </div>
+    <div class="boot-loader__bar"><span></span></div>
+  </div>
+
   <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
 
   <!-- Header & Navigation -->
@@ -136,25 +159,6 @@
     <section id="hero" class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <div class="logcat-strip" aria-label="Android runtime status">
-            <div class="logcat-line">
-              <span class="logcat-tag">I/Portfolio:</span>
-              <span>cold start…</span>
-            </div>
-            <div class="logcat-line">
-              <span class="logcat-tag logcat-tag--debug">D/Gradle:</span>
-              <span>assembling :experience [9+ yrs]</span>
-            </div>
-            <div class="logcat-line">
-              <span class="logcat-tag">I/ART:</span>
-              <span>loading modules [android, kotlin, ble, iot]</span>
-            </div>
-            <div class="logcat-line">
-              <span class="logcat-tag">I/Portfolio:</span>
-              <span>launch complete <span class="logcat-ok">✓</span></span>
-            </div>
-          </div>
-
           <h1 class="hero__title">
             Building reliable <span class="text-accent">Android</span> experiences for connected
             products.
@@ -270,7 +274,7 @@
                   y1="-28"
                   x2="-21"
                   y2="-40"
-                  stroke="#34a853"
+                  stroke="var(--color-android)"
                   stroke-width="3.5"
                   stroke-linecap="round"
                 />
@@ -279,7 +283,7 @@
                   y1="-28"
                   x2="21"
                   y2="-40"
-                  stroke="#34a853"
+                  stroke="var(--color-android)"
                   stroke-width="3.5"
                   stroke-linecap="round"
                 />
@@ -601,7 +605,7 @@
               </div>
               <div class="about-facts__item">
                 <dt>Domains</dt>
-                <dd>Connected Equipment · IoT · Retail</dd>
+                <dd>Connected Equipment · IoT · Retail · Healthcare · Travel</dd>
               </div>
               <div class="about-facts__item">
                 <dt>Recognition</dt>
@@ -790,10 +794,32 @@
 
             <div class="project-card__tags">
               <ul class="tag-list">
-                <li class="tag">Smart Connector</li>
+                <li class="tag">Kotlin</li>
                 <li class="tag">Connected Devices</li>
                 <li class="tag">Compose</li>
               </ul>
+            </div>
+
+            <div class="project-card__actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.deere.runapp"
+                class="project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View John Deere Equipment Mobile (contributed client application) on Google Play"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>View on Google Play</span>
+              </a>
+              <span class="project-card__link-note">Client release</span>
             </div>
           </article>
 
@@ -897,8 +923,9 @@
 
             <p class="project-card__desc">
               Large-scale pharmacy application in Mexico with
-              <strong>1M+ active Android users</strong>, involving payment integrations, Huawei HMS
-              migration and Android application development.
+              <strong>2M+ downloads</strong> and <strong>1M+ active Android users</strong>,
+              involving payment integrations, Huawei HMS migration and Android application
+              development.
             </p>
 
             <div class="project-card__tags">
@@ -908,6 +935,28 @@
                 <li class="tag">Payments</li>
                 <li class="tag">Huawei HMS</li>
               </ul>
+            </div>
+
+            <div class="project-card__actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=mx.com.fahorro2"
+                class="project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Farmacias del Ahorro (contributed client application) on Google Play"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>View on Google Play</span>
+              </a>
+              <span class="project-card__link-note">Client release</span>
             </div>
           </article>
 
@@ -953,6 +1002,28 @@
                 <li class="tag">ELD</li>
               </ul>
             </div>
+
+            <div class="project-card__actions">
+              <a
+                href="https://apps.apple.com/in/app/matrack-eld/id1634745673"
+                class="project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Matrack ELD (contributed client application) on App Store"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>View on App Store</span>
+              </a>
+              <span class="project-card__link-note">Client release</span>
+            </div>
           </article>
 
           <article class="card card--interactive project-card">
@@ -994,6 +1065,10 @@
           + Jupiter Autonomous Tractor (MQTT, WebRTC), Iratrips Travel App, React Native eCommerce
           POC
         </p>
+        <p class="projects__note">
+          App store links point to publicly available client applications I contributed to during my
+          engineering tenure.
+        </p>
       </div>
     </section>
 
@@ -1024,7 +1099,7 @@
                   <rect x="7" y="12.5" width="10" height="7.5" rx="1.5" fill="currentColor" />
                 </svg>
               </div>
-              <h3 class="skills-card__title">Android Development</h3>
+              <h3 class="skills-card__title">Android Engineering</h3>
             </div>
 
             <ul class="tag-list skills-card__tags">
@@ -1033,6 +1108,7 @@
               <li class="tag tag--skill">Android SDK</li>
               <li class="tag tag--skill">Jetpack Compose</li>
               <li class="tag tag--skill">XML</li>
+              <li class="tag tag--skill">Material Design</li>
               <li class="tag tag--skill">Coroutines</li>
               <li class="tag tag--skill">Flow</li>
               <li class="tag tag--skill">LiveData</li>
@@ -1299,7 +1375,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>&copy; 2026 Amol Pingale. All rights reserved.</p>
-      <p>Pune, India · Built for Android &amp; Connected Products</p>
+      <p>Built for Android &amp; Connected Products</p>
     </div>
   </footer>
 </body>
