@@ -1,4 +1,3 @@
-git 
 Personal portfolio showcasing my experience, projects, and engineering work in Android development, connected devices, and mobile platforms.
 
 🌐 **Live Portfolio:** [https://amol-pingale.github.io/](https://amol-pingale.github.io/)
