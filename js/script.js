@@ -176,5 +176,46 @@
 
       sectionMap.forEach((_, section) => observer.observe(section));
     }
+
+    initVisitorCounter();
   });
+
+  function initVisitorCounter() {
+    const pill = document.getElementById("visitor-pill");
+    const countEl = document.getElementById("visitor-count");
+    if (!pill || !countEl || typeof window.fetch !== "function") return;
+
+    const namespace = "amol-pingale-portfolio";
+    const key = "visits";
+    const sessionKey = "ap-visited";
+    let seen = false;
+
+    try {
+      seen = sessionStorage.getItem(sessionKey) === "1";
+    } catch (_) {
+      seen = false;
+    }
+
+    const endpoint = seen ? "get" : "hit";
+    fetch(`https://abacus.jasoncameron.dev/${endpoint}/${namespace}/${key}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        const count = Number(data && data.value);
+        if (!Number.isNaN(count)) {
+          countEl.textContent = count.toLocaleString();
+          pill.hidden = false;
+          try {
+            sessionStorage.setItem(sessionKey, "1");
+          } catch (_) {
+            // Ignore storage errors in restricted browsing contexts
+          }
+        }
+      })
+      .catch(() => {
+        // Counter service unavailable — keep pill hidden
+      });
+  }
 })();
